@@ -1,0 +1,370 @@
+/* ==================================================
+   URIYAH LOGISTICS – MAIN STYLESHEET
+   Tone: Modern Corporate / Professional / Trust-led
+   ================================================== */
+
+/* -------------------------------
+   CSS VARIABLES (BRANDING)
+-------------------------------- */
+:root {
+    --color-primary: #0b2c4d;      /* Dark Blue */
+    --color-secondary: #4da3ff;    /* Light Blue */
+    --color-accent: #ffffff;       /* White */
+    --color-muted: #6b7280;        /* Neutral gray for body text */
+    --color-bg-light: #f5f7fa;     /* Light background sections */
+
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    --container-width: 1200px;
+    --radius: 6px;
+}
+
+/* -------------------------------
+   GLOBAL RESET & BASE STYLES
+-------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-primary);
+    line-height: 1.6;
+    background-color: var(--color-accent);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+h2 {
+    margin-bottom: 1rem;
+}
+
+p {
+    color: var(--color-muted);
+}
+
+/* -------------------------------
+   REUSABLE LAYOUT HELPERS
+-------------------------------- */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.75rem;
+    background-color: var(--color-secondary);
+    color: var(--color-accent);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2f8ae6;
+    transform: translateY(-2px);
+}
+
+/* -------------------------------
+   HEADER & NAVIGATION
+-------------------------------- */
+.site-header {
+    background-color: var(--color-accent);
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+
+.logo img {
+    height: 80px; /* Further increased logo size for stronger brand dominance */
+    width: auto;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 2rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 500;
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-secondary);
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+/* -------------------------------
+   HERO SECTION
+-------------------------------- */
+.hero {
+    background: linear-gradient(rgba(11,44,77,0.85), rgba(11,44,77,0.85)),
+                url('../assets/images/hero.jpg') center/cover no-repeat;
+    color: var(--color-accent);
+    padding: 6rem 0;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-mission {
+    color: #e5e7eb;
+    font-size: 1.05rem;
+}
+
+/* -------------------------------
+   ABOUT SECTION
+-------------------------------- */
+.about {
+    padding: 4rem 0;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin: 2.5rem 0;
+}
+
+.value-item {
+    background-color: var(--color-bg-light);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--color-secondary);
+}
+
+.leadership ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* -------------------------------
+   SERVICES SECTION
+-------------------------------- */
+.services {
+    background-color: var(--color-bg-light);
+    padding: 4rem 0;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.service-card {
+    background-color: var(--color-accent);
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.workflow {
+    margin-top: 2rem;
+    padding-left: 1.5rem;
+}
+
+.workflow li {
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+}
+
+/* -------------------------------
+   CLIENTS SECTION
+-------------------------------- */
+.clients {
+    padding: 4rem 0;
+}
+
+.client-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    align-items: center;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.client-logos img {
+    filter: grayscale(100%);
+    opacity: 0.8;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.client-logos img:hover {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+.awards {
+    font-style: italic;
+}
+
+/* -------------------------------
+   CONTACT SECTION
+-------------------------------- */
+.contact {
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+    padding: 4rem 0;
+}
+
+.contact h2 {
+    color: var(--color-accent);
+}
+
+#contactForm {
+    display: grid;
+    gap: 1rem;
+    max-width: 500px;
+    margin-bottom: 3rem;
+}
+
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    border: none;
+}
+
+#contactForm button {
+    border: none;
+    cursor: pointer;
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.contact-block p {
+    color: #d1d5db;
+}
+#contactForm textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+/* Improve input and textarea clarity */
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+/* Focus states for better UX */
+#contactForm input:focus,
+#contactForm select:focus,
+#contactForm textarea:focus {
+    box-shadow: 0 0 0 2px rgba(77, 163, 255, 0.5);
+}
+
+/* Placeholder styling */
+#contactForm ::placeholder {
+    color: #9ca3af;
+}
+
+/* Slight separation from surrounding content */
+#contactForm {
+    padding-top: 1rem;
+}
+
+/* -------------------------------
+   FOOTER
+-------------------------------- */
+.site-footer {
+    background-color: #081f36;
+    color: #9ca3af;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+}
+
+/* -------------------------------
+   HEADER SCROLL STATE
+-------------------------------- */
+.site-header {
+    transition: box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.site-header.scrolled .header-container {
+    padding: 0.5rem 0;
+}
+
+.site-header.scrolled .logo img {
+    height: 65px; /* Slightly reduced but still prominent */
+}
+
+/* -------------------------------
+   NAVIGATION ACTIVE STATE
+-------------------------------- */
+.main-nav a.active {
+    color: var(--color-secondary);
+}
+
+.main-nav a.active::after {
+    width: 100%;
+}
+
